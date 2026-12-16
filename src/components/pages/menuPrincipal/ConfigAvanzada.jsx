@@ -28,7 +28,6 @@ const ConfigAvanzada = ({ personas, fijas, onCambio, total, bloqueado }) => {
     <div className="pk-avanzada">
       <button type="button" className="pk-avanzada-cab" onClick={() => setAbierto(!abierto)} aria-expanded={abierto}>
         <FiSettings /> <span>Configuración avanzada</span>
-        {fijas.length > 0 && <b className="pk-paso-cuenta">{fijas.length}</b>}
         <FiChevronDown className={abierto ? "girado" : ""} />
       </button>
 

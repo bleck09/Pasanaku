@@ -84,7 +84,7 @@ const Rueda = ({ opciones, giro, girando, onFin, onGirar, desactivado = false })
             const nombre = o.reservado ? `${corto} ` : corto;
             return (
               <g key={o.id}>
-                <path d={`M0 0 L${x1} ${y1} A${RADIO} ${RADIO} 0 0 1 ${x2} ${y2} Z`} fill={o.reservado ? "url(#pk-g-gris)" : `url(#pk-g-${i % GRADIENTES.length})`} stroke="#fff" strokeWidth="0.9" strokeOpacity="0.9" />
+                <path d={`M0 0 L${x1} ${y1} A${RADIO} ${RADIO} 0 0 1 ${x2} ${y2} Z`} fill={`url(#pk-g-${(i + (opciones.length > 1 && opciones.length % GRADIENTES.length === 1 && i === opciones.length - 1 ? 1 : 0)) % GRADIENTES.length})`} stroke="#fff" strokeWidth="0.9" strokeOpacity="0.9" />
                 <g transform={`rotate(${(i + 0.5) * a - 90})`}>
                   <text
                     x="88" y="0" dy="0.35em" textAnchor="end" fill="#fff" fontSize={tam} fontWeight="800" letterSpacing="0.3"

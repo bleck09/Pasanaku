@@ -13,13 +13,13 @@ const MatrizPagos = ({ grupo, lista, pagos, multas = [], ronda, n, enCurso, fina
   return (
     <>
       <div className="pk-tabla-wrap">
-        <table className="pk-matriz2">
+        <table className={`pk-matriz2${n > 5 ? " muchas" : ""}`}>
           <thead>
             <tr>
               <th>Participante</th>
               {rondas.map((r) => (
                 <th key={r} className={r === ronda && enCurso ? "actual" : ""}>
-                  <span>Ronda {r}</span>
+                  <span><i className="pk-r-txt">Ronda </i><i className="pk-r-corta">R</i>{r}</span>
                   <small>{formatFecha(fechaRonda(grupo, r))}</small>
                 </th>
               ))}
@@ -48,7 +48,7 @@ const MatrizPagos = ({ grupo, lista, pagos, multas = [], ronda, n, enCurso, fina
                     return (
                       <td key={r} className={r === ronda && enCurso ? "actual" : ""}>
                         {marca}
-                        {r === p.turno && <small className="pk-matriz2-cobra"><FiGift /> cobra</small>}
+                        {r === p.turno && <small className="pk-matriz2-cobra"><FiGift /><i> cobra</i></small>}
                       </td>
                     );
                   })}

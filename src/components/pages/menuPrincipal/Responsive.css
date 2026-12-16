@@ -488,3 +488,24 @@ img, svg, video { max-width: 100%; }
   .pkf-mes { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); max-width: 100%; }
   .pkf-dia { flex: 1 1 52px; }
 }
+
+/* ---------- Celular: la tabla "Quién pagó" cabe completa, sin deslizar, aunque haya muchas rondas ---------- */
+.pk-matriz2 i { font-style: normal; }
+.pk-matriz2 .pk-r-corta { display: none; }
+@media (max-width: 640px) {
+  .pk-tabla-wrap:has(.pk-matriz2) { overflow-x: visible; max-width: 100%; }
+  .pk-matriz2 { width: 100%; table-layout: fixed; }
+  .pk-matriz2 th:first-child, .pk-matriz2 td:first-child { width: 84px; min-width: 0; max-width: none; position: static; box-shadow: none; }
+  .pk-matriz2 th:not(:first-child), .pk-matriz2 td:not(:first-child) { min-width: 0; padding-left: 1px; padding-right: 1px; }
+  .pk-matriz2 th small { white-space: normal; line-height: 1.1; }
+  .pk-matriz2.muchas .pk-r-txt { display: none; }
+  .pk-matriz2.muchas .pk-r-corta { display: inline; }
+  .pk-matriz2.muchas th small { display: none; }
+  .pk-matriz2.muchas th:first-child, .pk-matriz2.muchas td:first-child { width: 78px; }
+  .pk-matriz2.muchas .pk-marca { width: 22px; height: 22px; font-size: 0.55rem; }
+  .pk-matriz2.muchas .pk-marca svg { font-size: 0.7rem; }
+  .pk-matriz2.muchas .pk-matriz2-cobra i { display: none; }
+  .pk-matriz2.muchas .pk-matriz2-persona .pk-avatar { display: none; }
+  .pk-matriz2.muchas .pk-matriz2-persona strong { max-width: none; }
+  .pk-matriz2.muchas .pk-matriz2-total { padding: 1px 4px; font-size: 0.62rem; }
+}
