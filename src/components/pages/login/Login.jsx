@@ -102,6 +102,13 @@ const Login = () => {
         console.error("Error al obtener perfil de Firestore:", firestoreError);
       }
 
+      // Ofrece guardar los datos en el gestor del teléfono/navegador: la próxima vez entra con huella, rostro o PIN del equipo
+      try {
+        if (window.PasswordCredential && navigator.credentials?.store) {
+          await navigator.credentials.store(new window.PasswordCredential({ id: entrada, password, name: entrada }));
+        }
+      } catch { /* si el navegador no lo permite, no pasa nada */ }
+
       // 3. Entrar al sistema (sin aviso: la pantalla de carga ya indica que se está iniciando)
       navigate("/menuPrincipal", { replace: true });
 
@@ -134,7 +141,7 @@ const Login = () => {
         <h1>Bienvenido de nuevo</h1>
         <p className="lg-sub">Ingresa para continuar</p>
 
-        <form onSubmit={handleSubmit} className="lg-form">
+        <form onSubmit={handleSubmit} className="lg-form" method="post" action="#">
           <div className="lg-campo">
             <label htmlFor="usuario">Usuario o correo</label>
             <div className="lg-input">
@@ -164,6 +171,7 @@ const Login = () => {
             )}
           </button>
         </form>
+        <p className="lg-huella">Tip: cuando tu celular te pregunte si quieres guardar la contraseña, acepta. La próxima vez entrarás con tu huella.</p>
 
         {aviso && (
         <div className="lg-aviso-fondo" onClick={cerrarAviso} role="presentation">
