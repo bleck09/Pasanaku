@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import { createPortal } from "react-dom";
 import { FiChevronDown, FiSearch, FiCheck } from "react-icons/fi";
 import { useFuera } from "./useFuera";
 import "./Pasanaku.css";
@@ -10,7 +11,10 @@ const Combo = ({ valor, opciones, onChange, placeholder, etiqueta }) => {
   const [q, setQ] = useState("");
   const caja = useRef(null);
   const cerrar = useCallback(() => { setAbierto(false); setQ(""); }, []);
-  useFuera(caja, abierto, cerrar);
+  const panel = useRef(null);
+  // El panel vive en document.body (portal): un clic dentro de él no cuenta como "fuera"
+  const dentro = useRef({ contains: (t) => !!(caja.current?.contains(t) || panel.current?.contains(t)) });
+  useFuera(dentro, abierto, cerrar);
 
   // La lista se coloca con position: fixed para que ningún contenedor con overflow la recorte; si abajo no cabe, se abre hacia arriba
   const [pos, setPos] = useState(null);
@@ -42,8 +46,8 @@ const Combo = ({ valor, opciones, onChange, placeholder, etiqueta }) => {
         <span>{elegida ? elegida.texto : placeholder}</span>
         <FiChevronDown className={abierto ? "girado" : ""} />
       </button>
-      {abierto && (
-        <div className="pk-combo-panel" style={pos ? { position: "fixed", right: "auto", ...pos } : { visibility: "hidden" }}>
+      {abierto && createPortal(
+        <div className="pk-combo-panel" ref={panel} style={pos ? { position: "fixed", right: "auto", zIndex: 3000, ...pos } : { visibility: "hidden" }}>
           {opciones.length > 6 && (
             <label className="pk-combo-buscar">
               <FiSearch />
@@ -59,7 +63,8 @@ const Combo = ({ valor, opciones, onChange, placeholder, etiqueta }) => {
               </li>
             ))}
           </ul>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
