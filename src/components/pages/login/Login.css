@@ -88,3 +88,4 @@
 @keyframes lg-sacude { 0% { transform: scale(0.92); } 30% { transform: translateX(-8px); } 50% { transform: translateX(7px); } 70% { transform: translateX(-4px); } 100% { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lg-aviso { animation: none; } }
 .lg-huella { margin: 14px 0 0; text-align: center; font-size: 0.78rem; line-height: 1.4; color: var(--text-dim); }
+.lg { padding-bottom: var(--teclado, 0px); }

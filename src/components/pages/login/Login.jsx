@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { auth, db } from "../../../firebase";
 import { signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "firebase/auth";
@@ -19,6 +19,26 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [aviso, setAviso] = useState(null); // ventana de error al ingresar
   const navigate = useNavigate();
+
+  // Con el teclado abierto se deja espacio debajo para poder subir los campos y que no los tape
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return undefined;
+    const medir = () => {
+      const teclado = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
+      document.documentElement.style.setProperty("--teclado", `${teclado}px`);
+    };
+    medir();
+    vv.addEventListener("resize", medir);
+    vv.addEventListener("scroll", medir);
+    return () => { vv.removeEventListener("resize", medir); vv.removeEventListener("scroll", medir); document.documentElement.style.removeProperty("--teclado"); };
+  }, []);
+
+  // Al tocar un campo, se sube a la mitad de la pantalla visible (espera a que el teclado termine de salir)
+  const subirCampo = (e) => {
+    const campo = e.target;
+    [150, 400].forEach((ms) => setTimeout(() => campo.scrollIntoView({ block: "center", behavior: "smooth" }), ms));
+  };
 
   const cerrarAviso = () => {
     const incorrecto = aviso?.icono === "clave";
@@ -141,7 +161,7 @@ const Login = () => {
         <h1>Bienvenido de nuevo</h1>
         <p className="lg-sub">Ingresa para continuar</p>
 
-        <form onSubmit={handleSubmit} className="lg-form" method="post" action="#">
+        <form onSubmit={handleSubmit} className="lg-form" method="post" action="#" onFocusCapture={subirCampo}>
           <div className="lg-campo">
             <label htmlFor="usuario">Usuario o correo</label>
             <div className="lg-input">
