@@ -28,7 +28,7 @@ const Combo = ({ valor, opciones, onChange, placeholder, etiqueta }) => {
       const arriba = r.top - 12;
       const alto = 300;
       if (abajo >= Math.min(alto, 200) || abajo >= arriba) setPos({ left, width: ancho, top: r.bottom + 6, maxHeight: Math.max(120, Math.min(alto, abajo)) });
-      else setPos({ left, width: ancho, bottom: window.innerHeight - r.top + 6, maxHeight: Math.max(120, Math.min(alto, arriba)) });
+      else setPos({ left, width: ancho, top: "auto", bottom: window.innerHeight - r.top + 6, maxHeight: Math.max(120, Math.min(alto, arriba)) });
     };
     medir();
     window.addEventListener("resize", medir);
