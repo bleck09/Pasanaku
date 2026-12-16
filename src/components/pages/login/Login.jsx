@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { auth, db } from "../../../firebase";
 import { signInWithEmailAndPassword, signOut, sendPasswordResetEmail } from "firebase/auth";
@@ -7,6 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 
 // Iconos
 import { FiEye, FiEyeOff, FiUser, FiLock, FiArrowLeft, FiArrowRight, FiClock, FiWifiOff, FiAlertCircle } from "react-icons/fi";
+import { MdFingerprint } from "react-icons/md";
 import Cerdito3D from "../home/Cerdito3D";
 import { normalizarUsuario } from "../menuPrincipal/acciones";
 import { hashClave } from "../menuPrincipal/claves";
@@ -19,6 +20,19 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const [aviso, setAviso] = useState(null); // ventana de error al ingresar
   const navigate = useNavigate();
+  const formRef = useRef(null);
+  const puedeHuella = typeof window !== "undefined" && !!window.PasswordCredential && !!navigator.credentials?.get;
+
+  // "Entrar con huella": abre la lista de cuentas guardadas del equipo (pide huella, rostro o PIN) y entra con la elegida
+  const entrarConHuella = async () => {
+    try {
+      const cred = await navigator.credentials.get({ password: true, mediation: "required" });
+      if (!cred?.id || !cred?.password) return;
+      formRef.current.usuario.value = cred.id;
+      formRef.current.password.value = cred.password;
+      formRef.current.requestSubmit();
+    } catch { /* cancelado o no disponible */ }
+  };
 
   // Con el teclado abierto se deja espacio debajo para poder subir los campos y que no los tape
   useEffect(() => {
@@ -161,7 +175,7 @@ const Login = () => {
         <h1>Bienvenido de nuevo</h1>
         <p className="lg-sub">Ingresa para continuar</p>
 
-        <form onSubmit={handleSubmit} className="lg-form" method="post" action="#" onFocusCapture={subirCampo}>
+        <form onSubmit={handleSubmit} ref={formRef} className="lg-form" method="post" action="#" onFocusCapture={subirCampo}>
           <div className="lg-campo">
             <label htmlFor="usuario">Usuario o correo</label>
             <div className="lg-input">
@@ -190,8 +204,13 @@ const Login = () => {
               <>Ingresar <span className="lg-flecha"><FiArrowRight /></span></>
             )}
           </button>
+          {puedeHuella && (
+            <button type="button" className="lg-huella-btn" onClick={entrarConHuella} disabled={loading}>
+              <MdFingerprint /> Entrar con huella
+            </button>
+          )}
         </form>
-        <p className="lg-huella">Tip: cuando tu celular te pregunte si quieres guardar la contraseña, acepta. La próxima vez entrarás con tu huella.</p>
+        <p className="lg-huella">Tip: cuando tu celular te pregunte si quieres guardar la contraseña, acepta. La próxima vez entra con tu huella.</p>
 
         {aviso && (
         <div className="lg-aviso-fondo" onClick={cerrarAviso} role="presentation">

@@ -89,3 +89,6 @@
 @media (prefers-reduced-motion: reduce) { .lg-aviso { animation: none; } }
 .lg-huella { margin: 14px 0 0; text-align: center; font-size: 0.78rem; line-height: 1.4; color: var(--text-dim); }
 .lg { padding-bottom: var(--teclado, 0px); }
+.lg-huella-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 12px; border-radius: 14px; border: 1.5px solid var(--primary); background: transparent; color: var(--primary-text); font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+.lg-huella-btn svg { font-size: 1.4rem; }
+.lg-huella-btn:disabled { opacity: 0.6; }
